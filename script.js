@@ -5,15 +5,18 @@ const data = [
  [1,'大床房','Double Room','🛏️','想把周末留给两个人？先看看大床房。','双人出游','慢周末'],
  [1,'双床房','Twin Room','🛌','和朋友结伴来山里，想分床休息可以选这间。','朋友同行','分床休息'],
  [1,'套房','Suite','🛋️','带家人出游？可以先向酒店确认套房的入住人数。','家庭出游','同行计划'],
- [2,'露天风吕汤泉','Open-air Bath','♨️','走进溪谷里的露天汤泉，让紧绷了一周的肩膀慢慢放松。','露天泡汤','山谷'],
+ [2,'露天风吕汤泉','Open-air Bath','♨️','在山谷里泡一池露天汤泉。入场前，先向管家确认当日场次及房费是否含汤泉。','露天泡汤','山谷'],
  [2,'SPA 与冥想','Spa & Meditation','🌿','想静一静，可以去瑜伽冥想空间，或为自己留一点做 SPA 的时间。','瑜伽','冥想'],
- [2,'庭院与茶室','Garden & Tea','🍵','在庭院散步，找个喜欢的角度拍照。走累了，再去茶室坐坐。','庭院散步','喝茶'],
+ [3,'庭院与茶室','Garden & Tea','🍵','在庭院散步，找个喜欢的角度拍照。走累了，再去茶室坐坐。','庭院散步','喝茶'],
  [3,'咖啡与烘焙','Coffee & Bakery','☕','留一个下午给咖啡和烘焙，和老朋友慢慢聊聊近况。','咖啡厅','烘焙'],
  [3,'从早餐到小酌','Dining & Bar','🍱','早起尝尝不同食堂的定食早餐。晚些时候，可以去日式餐厅或酒吧。','日式餐厅','酒吧'],
  [3,'提灯夜游','Lantern Walk','🏮','入夜后提灯走走，和同行的人聊聊天，给这一天留点散步的时间。','夜游','散步'],
  [3,'亲子时光','Family Time','🧸','把时间交给小朋友，一起逛亲子中心，再到儿童乐园玩一会儿。','亲子中心','儿童乐园'],
  [3,'运动与欢唱','Sports & Karaoke','🏓','想运动就去健身房，或者约朋友打乒乓球。想唱歌就去 KTV。','健身房','KTV'],
- [3,'日出云海','Sunrise','🌄','想看日出云海，记得提前向酒店确认观景地点和出发时间。能否遇见云海要看天气。','清晨','观景']
+ [3,'日出云海','Sunrise','🌄','想看日出云海，记得提前向酒店确认观景地点和出发时间。能否遇见云海要看天气。' ,'清晨','观景'],
+ [2,'健身房','Fitness','🏋️','住店时也能保持运动习惯。携程列为免费设施，开放安排以酒店确认为准。','室内','健身'],
+ [3,'折纸体验','Origami','🕊️','想和孩子一起动手做点东西，可以向管家询问当天的折纸体验和报名方式。','手作','亲子'],
+ [3,'溪谷散步','Valley Walk','🌿','抵达后先问问庭院哪些地方可以通行。沿木桥慢慢走一圈，再回茶室坐坐。','庭院','散步']
 ];
 const reveal = new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('seen');reveal.unobserve(target)}
@@ -28,7 +31,8 @@ const landscape = [
   ['lounge','澜也酒店 · 休息厅'],['creek','雾灵山园区 · 溪谷'],['garden','雾灵山园区 · 林间小径'],
   ['terrace','雾灵山园区 · 林间露台'],['books','雾灵山园区 · 书墙'],['stream','雾灵山园区 · 溪流'],['bridge','雾灵山园区 · 栈桥']
 ];
-const gallery = [...landscape,...rooms.flat()];
+const extras = [['xiaoye','小夜洋食屋'],['qingshan','青山萤火'],['wantaoguo','万焘锅'],['shiwei','拾味山谷'],['spa','SPA'],['gym','健身房'],['coffee','咖啡厅'],['kids','儿童乐园']];
+const gallery = [...landscape,...rooms.flat(),...extras];
 const featured = [0,1,7,9,14,2];
 const photoPath=name=>'photos/'+name+'.webp';
 const viewer=$('#viewer');
@@ -93,16 +97,72 @@ all('dialog').forEach(d=>{
 });
 
 
-$('#cards').innerHTML=data.map(([type,title,en,icon,copy,...tags],i)=>
-  '<article id="item'+i+'">'+(type===1?roomPhoto(i):'<i>'+icon+'</i>')+'<h3>'+title+'</h3><small>'+en+'</small><p>'+copy+
+const photos={4:'spa',6:'coffee',9:'kids',12:'gym',14:'creek'};
+function cover(id,icon){
+  const photo=photos[id];
+  if(!photo)return '<i>'+icon+'</i>';
+  const idx=gallery.findIndex(row=>row[0]===photo);
+  return '<button class="photo" data-picture="'+idx+'"><img loading="lazy" src="'+photoPath(photo)+'" alt="'+gallery[idx][1]+'"><span>查看大图 ↗</span></button>';
+}
+const markup=data.map(([type,title,en,icon,copy,...tags],i)=>
+  '<article id="item'+i+'">'+(type===1?roomPhoto(i):cover(i,icon))+'<h3>'+title+'</h3><small>'+en+'</small><p>'+copy+
   (type===1?'价格以在线预订系统为准。':'')+'</p><div>'+tags.map(tag=>'<span>'+tag+'</span>').join('')+
-  '</div><button class="save" data-save="'+i+'" aria-pressed="false"></button><a class="pill" href="#contact" data-index="'+i+'">'+(type===1?'咨询此房型':'想体验这个')+'</a></article>').join('');
+  '</div><button class="save" data-save="'+i+'" aria-pressed="false"></button><a class="pill" href="#contact" data-index="'+i+'">'+(type===1?'咨询此房型':'想体验这个')+'</a></article>');
+const groups={rooms:[0,1,2],dining:[6,7,5],wellness:[3,4,12],activities:[8,9,10,11,13,14]};
+for(const [id,indices] of Object.entries(groups)){
+  $('#'+id+' .grid').innerHTML=indices.map(i=>markup[i]).join('');
+}
+all('[data-picture]').forEach(btn=>btn.onclick=()=>openAlbum(gallery,+btn.dataset.picture));
+all('#restaurants article').forEach((card,i)=>{
+  const picture=card.querySelector('img');
+  const btn=document.createElement('button');
+  btn.className='mealPhoto';
+  picture.replaceWith(btn);
+  btn.append(picture);
+  btn.onclick=()=>openAlbum(extras.slice(0,4),i);
+  const ask=document.createElement('a');
+  ask.className='pill';
+  ask.href='#contact';
+  ask.textContent='咨询这家餐厅';
+  ask.onclick=()=>prefill('我想咨询'+extras[i][1]+'的营业时间与订位方式。');
+  card.append(ask);
+});
+const meals=all('#mealFilter button');
+meals.forEach((btn,i)=>btn.onclick=()=>{
+  meals.forEach(item=>item.setAttribute('aria-pressed',item===btn));
+  all('#restaurants article').forEach(card=>{
+    card.hidden=i!==0 && ![...card.querySelectorAll('.hours')].some(el=>el.textContent.includes(btn.textContent));
+  });
+});
 all('article').forEach(el=>reveal.observe(el));
 const filters=all('.filters button');
 filters.forEach((btn,index)=>btn.onclick=()=>{
   filters.forEach(item=>item.setAttribute('aria-pressed',item===btn));
-  all('#cards article').forEach((card,i)=>card.hidden=!!index && data[i][0]!==index);
+  for(const [id,indices] of Object.entries(groups)){
+    $('#'+id).hidden=!!index && data[indices[0]][0]!==index;
+  }
 });
+const links=all('#nav a');
+function revealTarget(hash){
+  const section=links.find(a=>a.hash===hash);
+  if(section && $(hash).hidden)filters[0].click();
+}
+links.forEach(a=>a.addEventListener('click',()=>revealTarget(a.hash)));
+window.addEventListener('hashchange',()=>{
+  if(links.some(a=>a.hash===location.hash)&&$(location.hash).hidden){
+    revealTarget(location.hash);
+    $(location.hash).scrollIntoView();
+  }
+});
+function highlight(){
+  const active=links.filter(a=>!$(a.hash).hidden && $(a.hash).getBoundingClientRect().top<=110).pop();
+  links.forEach(a=>{
+    if(a===active && $('#faq').getBoundingClientRect().top>110)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
 
 function toggle(open){
   $('#menu').setAttribute('aria-expanded',open);
@@ -147,7 +207,7 @@ $('form').onsubmit=event=>{
   statusBox.textContent='咨询已提交（前端模拟），酒店将与您确认';
 };
 
-all('.photo').forEach(btn=>btn.onclick=()=>openAlbum(rooms[btn.dataset.room]));
+all('[data-room]').forEach(btn=>btn.onclick=()=>openAlbum(rooms[btn.dataset.room]));
 all('[data-go]').forEach(btn=>btn.onclick=()=>{
   filters[0].click();
   const target=$('#item'+btn.dataset.go);
@@ -216,7 +276,8 @@ function changeItem(i){
 }
 $('#choices').innerHTML=data.slice(3).map(row=>'<button>'+row[1]+'</button>').join('');
 all('#choices button').forEach((btn,i)=>btn.onclick=()=>changeItem(i+3));
-all('[data-save]').forEach((btn,i)=>btn.onclick=()=>{
+all('[data-save]').forEach(btn=>btn.onclick=()=>{
+  const i=Number(btn.dataset.save);
   changeItem(i);
   notify(data[i][1]+(btn.getAttribute('aria-pressed')==='true'?'已加入行程':'已移出行程'));
 });
@@ -329,5 +390,54 @@ $('#calendar').onclick=()=>{
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 };
+
+
+
+// 离线地图以 OpenStreetMap 中的澜也酒店地点为原点。
+$('#copyRoute').onclick=()=>copy(address,'酒店地址已复制');
+const mapBox=$('#map'), atlas=$('#atlas'), zoomControls=all('.zoom button');
+const initialZoom=()=>mapBox.clientWidth>=800?0:1;
+let level=initialZoom(), dx=0, dy=0, drag;
+function paintMap(){
+  const w=mapBox.clientWidth, h=mapBox.clientHeight;
+  const size=Math.max(w*1.18,h*1.8)*Math.pow(1.65,level);
+  const limitX=(size-w)/2, limitY=(size*7400/12000-h)/2;
+  dx=Math.max(-limitX,Math.min(limitX,dx));
+  dy=Math.max(-limitY,Math.min(limitY,dy));
+  atlas.style.width=size+'px';
+  atlas.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px)';
+  atlas.classList.toggle('detail',size>4400);
+  atlas.classList.toggle('wide',size<1900);
+  zoomControls[0].disabled=level===4;
+  zoomControls[1].disabled=level===0;
+}
+function zoomBy(delta){
+  const old=level;
+  level=Math.min(4,Math.max(0,level+delta));
+  dx*=Math.pow(1.65,level-old);
+  dy*=Math.pow(1.65,level-old);
+  paintMap();
+}
+zoomControls[0].onclick=()=>zoomBy(1);
+zoomControls[1].onclick=()=>zoomBy(-1);
+zoomControls[2].onclick=()=>{level=initialZoom();dx=dy=0;paintMap()};
+mapBox.onkeydown=e=>{
+  const change={ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowDown:[0,-55],ArrowUp:[0,55]}[e.key];
+  if(!change)return;
+  e.preventDefault();
+  dx+=change[0];dy+=change[1];paintMap();
+};
+mapBox.onpointerdown=e=>{
+  if(e.target.closest('a,button')||!e.isPrimary)return;
+  mapBox.setPointerCapture(e.pointerId);
+  drag={x:e.clientX-dx,y:e.clientY-dy};
+};
+mapBox.onpointermove=e=>{
+  if(!drag||!mapBox.hasPointerCapture(e.pointerId))return;
+  dx=e.clientX-drag.x;dy=e.clientY-drag.y;paintMap();
+};
+mapBox.onlostpointercapture=()=>{drag=null};
+window.addEventListener('resize',paintMap);
+paintMap();
 
 
