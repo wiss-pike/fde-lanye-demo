@@ -327,7 +327,7 @@ $('#excursions').innerHTML=nearby.map(p=>
   '<article data-region="'+p.region+'"><button class="readGuide" aria-label="查看'+p.name+'详情">'+
   '<img loading="lazy" src="'+photoPath(p.photo)+'" alt="'+p.alt+'"><span>'+p.tag+'</span>'+
   '<small>'+p.area+'</small><h3>'+p.name+'</h3><p>'+p.intro+'</p></button>'+
-  '<div class="guideMeta">'+(p.flag||'建议游玩')+' · '+p.time+'</div>'+
+  '<div class="guideMeta">'+(p.flag||'建议游玩')+' · '+p.time+(/小时|分钟/.test(p.time)?'（不含往返）':'')+'</div>'+
   '<div class="guideActions"><button class="pill" data-open="'+p.id+'">查看详情</button>'+
   '<button class="save" data-save="'+p.id+'"></button></div></article>'
 ).join('');
@@ -563,7 +563,7 @@ $('#copyPlan').onclick=()=>{
   const details=[hotel+' · 出行计划（未预订）',validDates()?dateRange()+'（'+nights()+'晚）':'还没选日期',
     '房型：'+(plan.room||'未选择'),'体验：'+(titles(plan.items.filter(i=>i<onsiteCount))||'未选择'),
     '景点：'+(titles(plan.items.filter(i=>i>=onsiteCount))||'未选择'),
-    address,'订房电话 +8620-86009099','其他咨询 +86-314-5659999',$('.actions a').href];
+    address,'订房电话 +86-20-86009099','其他咨询 +86-314-5659999',$('.actions a').href];
   previewCopy(details.join('\n'));
 };
 
@@ -587,7 +587,7 @@ $('#calendar').onclick=()=>{
     'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
     'DTSTART;VALUE=DATE:'+date(plan.start),'DTEND;VALUE=DATE:'+date(plan.end),
     'SUMMARY:'+hotel+' · 住宿计划（未预订）','LOCATION:'+address,
-    'DESCRIPTION:'+summary()+'。订房 +8620-86009099，前台 +86-314-5659999',
+    'DESCRIPTION:'+summary()+'。订房 +86-20-86009099，前台 +86-314-5659999',
     'URL:'+$('.actions a').href,'STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''];
   const url=URL.createObjectURL(new Blob([lines.map(fold).join('\r\n')],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');

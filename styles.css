@@ -245,7 +245,7 @@ nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px
 .saveHint{color:#656c54;font-size:13px;margin-top:14px}
 .saveHint+.save{margin-top:6px}
 @media(min-width:980px){
- nav{gap:clamp(18px,2.2vw,34px)}
+ nav{gap:clamp(10px,1.4vw,22px);white-space:nowrap}
  .mobileOnly{display:none}
 }
 @media(max-width:410px){#trip{padding:7px 9px;gap:3px}#trip svg{display:none}}
