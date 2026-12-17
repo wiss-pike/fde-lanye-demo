@@ -291,3 +291,52 @@ nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px
 #cards article>i{width:calc(100% + 56px);margin:-28px -28px 4px;border-radius:19px 19px 0 0;aspect-ratio:1.64;height:auto;font-size:44px;background-image:radial-gradient(circle at center,#ffffff80 0 45px, transparent 46px 62px,#ffffff95 63px, transparent 64px 82px, #ffffff90 83px, transparent 84px)}
 @media(max-width:639px){#cards article>i{height:122px;aspect-ratio:auto;font-size:34px}}
 @media(max-width:480px){#atlas.wide span:nth-of-type(2){transform:translate(24px,-120%)}}
+
+/* 山居指南 */
+#nearby{margin-top:60px;padding-top:54px;border-top:1px solid var(--line)}
+#activities>p a,.jump a{display:inline-block}
+#activities>p a{color:var(--olive);font-weight:600;margin-left:10px}
+.jump{flex-wrap:wrap;gap:8px 20px}
+#nearby>p{max-width:580px;margin:12px auto 24px;color:#616b55;text-wrap:pretty}
+#valleyInfo{display:flex;align-items:center;gap:12px;background:#e8eddd;border-radius:18px;margin:0 auto;padding:10px 18px 10px 10px;width:min(100%,630px);color:var(--olive);text-align:left;font-size:14px}
+#valleyInfo img{width:66px;height:50px;border-radius:12px;object-fit:cover}
+#valleyInfo strong{margin-left:auto;font-weight:500;white-space:nowrap}
+#guideFilters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:28px 0}
+#guideFilters button{padding:9px clamp(8px,2.6vw,24px);font-size:13px;border:1px solid var(--line);background:var(--surface)}
+#guideFilters [aria-pressed=true]{background:var(--olive);color:white;border-color:var(--olive)}
+#excursions{display:grid;gap:22px;text-align:left}
+#excursions article{padding:0;overflow:hidden}
+.readGuide{display:block;position:relative;text-align:left;border-radius:0;padding:0;width:100%}
+.readGuide img{width:100%;display:block;object-fit:cover;aspect-ratio:1.6}
+.readGuide span{position:absolute;top:14px;left:14px;border:0;background:#fffdf8ed;color:var(--olive);padding:4px 12px}
+#cards .readGuide small{font-size:13px;letter-spacing:.04em;margin:20px 22px 0;color:#677456}
+.readGuide h3{margin:6px 22px 10px;font-size:23px}
+.readGuide p{margin:0 22px 18px}
+.guideMeta{padding:0 22px;font-size:13px;color:#82601e;margin-top:auto}
+.guideActions{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;padding:15px 20px 22px}
+.guideActions .save,.guideActions .pill{font-size:14px;margin:0;min-height:44px;padding:0 6px}
+.guideActions .save:not([aria-pressed=true]){color:white;background:var(--olive)}
+.guideActions .save[aria-pressed=true]{color:var(--olive);background:#e5edda}
+#outing{padding:0;width:min(540px,100% - 24px)}
+#outing img{width:100%;height:clamp(142px,28dvh,265px);display:block;object-fit:cover}
+#outing .close{position:sticky;float:right;top:10px;right:10px;margin:0 10px -36px 0;box-shadow:var(--shadow)}
+.outBody{padding:22px 22px 10px;font-size:15px}
+#outingMeta{font-size:13px;letter-spacing:.04em;color:#796026}
+#outingTitle{font-size:26px;margin:8px 0 13px}
+#outingTip{margin:16px 0;padding:12px 16px;background:#eff1e6;border-radius:12px;color:var(--olive);font-size:14px}
+#destination{font-weight:600;font-size:14px}
+.outRefs{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;text-decoration:underline;color:#5e6f50;margin-top:10px}
+#outing .guideActions{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:14px 20px}
+#stops>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
+#stops button{padding:10px 0;text-align:left;color:var(--olive)}
+#stops button:last-child{font-size:13px;color:#8b503c}
+@media(min-width:700px){#excursions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){#excursions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){
+ #valleyInfo{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+ #valleyInfo img{grid-row:span 2}
+ #valleyInfo strong{margin:0;font-size:12px}
+ #guideFilters button{padding:9px 8px}
+ .outBody{font-size:14px;padding:16px}
+}
+

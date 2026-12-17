@@ -36,7 +36,7 @@
 <div><small>ABOUT LANYE</small><h2>在雾灵山下，住进溪谷</h2></div>
 <div><p>阿那亚澜也酒店藏在河北兴隆雾灵山镇眼石村的溪谷里。清晨去山顶等一场日出云海，午后坐在落地窗前看树影，傍晚再去露天风吕泡汤。</p>
 <p>酒店于 2023 年开业，100 间客房延续日式侘寂风格。想出门时，可以请管家协助预约园区活动。留在酒店，也有茶室、庭院和瑜伽冥想空间。住得久一点，还能用上免费洗衣服务。</p>
-<div class="jump"><a href="#faq">常见问题 ↘</a><a href="#contact">联系我们 ↘</a></div></div>
+<div class="jump"><a href="#nearby">周边游玩指南 ↘</a><a href="#faq">常见问题 ↘</a><a href="#contact">联系我们 ↘</a></div></div>
 </section>
 <section id="offers"><div class="wrap offer">
 <div><small>OFFERS</small><h2>优惠与预订</h2>
@@ -61,7 +61,14 @@
 </div>
 <div class="grid"></div></section>
 <section id="wellness"><small>WELLNESS</small><h2>保健设施</h2><p>想泡汤、做 SPA 或练瑜伽？出发前可向前台确认开放时间、费用和预约方式。</p><div class="grid"></div></section>
-<section id="activities"><small>ACTIVITIES</small><h2>活动</h2><p>先问管家当天能参加哪些活动，再把喜欢的项目加进行程。</p><div class="grid"></div></section>
+<section id="activities"><small>ACTIVITIES</small><h2>活动</h2><p>先问管家当天能参加哪些活动，再把喜欢的项目加进行程。<a href="#nearby">周边游玩指南 ↓</a></p><div class="grid"></div><div id="nearby">
+<small>EXPLORE THE VALLEY</small><h2>周边游玩指南</h2>
+<p>从雾灵山出发，去看溶洞、登长城，或在水镇等一场夜色。建议时长不含往返，开放情况请在出发前确认。</p>
+<button id="valleyInfo"><img src="photos/valley.webp" loading="lazy" alt=""><span>不出园区 · 澜也酒店与溪谷</span><strong>45–90 分钟　›</strong></button>
+<div id="guideFilters" aria-label="按地区筛选"><button aria-pressed="true" value="">全部</button><button value="兴隆">河北兴隆</button><button value="滦平">河北滦平</button><button value="密云">北京密云</button></div>
+<div id="excursions"></div>
+</div>
+</section>
 </div></div>
 
 <section id="ideas"><small>WEEKEND IDEAS</small><h2>周末这样过</h2><p>和谁来，就按谁的节奏玩。</p>
@@ -118,7 +125,7 @@
 </form></section>
 </main>
 <footer><div class="wrap"><div><h3>阿那亚澜也酒店</h3>前端实训展示 · 非酒店官网<br>河北省兴隆县雾灵山镇眼石村（仟禧龙服务有限公司园区内C座）</div>
-<div>订房电话　<a href="tel:+862086009099">+8620-86009099</a><br>其他咨询　<a href="tel:+863145659999">+86-314-5659999</a></div></div><div class="credits">休息厅及园区图片来自<a href="https://www.aranya.cc/quan-wei-yun-ying/jiu-dian.html" target="_blank" rel="noopener">阿那亚酒店专题</a>与<a href="https://www.aranya.cc/wen-lu-du-jia/wu-ling-shan.html" target="_blank" rel="noopener">雾灵山专题</a>，客房和餐饮图片由作业作者提供，部分设施图片与资料参考<a href="https://hotels.ctrip.com/hotels/111712175.html" target="_blank" rel="noopener">携程酒店</a>。图片版权归原权利人所有。</div></footer>
+<div>订房电话　<a href="tel:+862086009099">+8620-86009099</a><br>其他咨询　<a href="tel:+863145659999">+86-314-5659999</a></div></div><div class="credits">休息厅及园区图片来自<a href="https://www.aranya.cc/quan-wei-yun-ying/jiu-dian.html" target="_blank" rel="noopener">阿那亚酒店专题</a>与<a href="https://www.aranya.cc/wen-lu-du-jia/wu-ling-shan.html" target="_blank" rel="noopener">雾灵山专题</a>，客房和餐饮图片由作业作者提供，部分设施图片与资料参考<a href="https://hotels.ctrip.com/hotels/111712175.html" target="_blank" rel="noopener">携程酒店</a>。周边配图来自《澜也山居指南》，仅作景观参考。图片版权归原权利人所有。</div></footer>
 <dialog id="viewer" aria-label="实景相册">
 <button class="close" aria-label="关闭相册">×</button>
 <img alt="">
@@ -131,10 +138,22 @@
 <div class="pair"><label>入住<input id="arrive" type="date"></label><label>离店<input id="leave" type="date"></label></div>
 <p id="nights" aria-live="polite"></p>
 <label>意向房型<select id="room"><option value="">暂不选择</option><option>大床房</option><option>双床房</option><option>套房</option></select></label>
-<h4>想体验的项目</h4><div id="choices"></div>
+<h4>想体验的项目</h4><div id="choices"></div><div id="stopList" hidden><h4>游玩地点</h4><div id="stops"></div></div>
 <div class="pair"><button class="pill" id="copyPlan">复制行程</button><button class="pill" id="calendar">导出日历</button></div>
 <div class="pair"><a class="pill" href="#contact" id="ask">带入咨询</a><a class="pill solid" target="_blank" rel="noopener" href="https://pay.iinhotel.com/new/cn/1933407">去预订 ↗</a></div>
 <button id="clear">清空行程</button><button id="undo" hidden>撤销清空</button>
+</dialog>
+<dialog id="outing" aria-labelledby="outingTitle">
+<button class="close" aria-label="关闭景点详情">×</button>
+<img alt="">
+<div class="outBody">
+<small id="outingMeta"></small><h2 id="outingTitle"></h2>
+<p id="outingWalk"></p>
+<div id="outingTip"></div>
+<p id="destination"></p>
+<div class="outRefs"><a id="outSource" rel="noopener" target="_blank"></a><a id="outCheck" rel="noopener" target="_blank">查开放信息 ↗</a></div>
+</div>
+<div class="guideActions"><a id="navigate" class="pill" rel="noopener" target="_blank">高德导航 ↗</a><button id="outSave" data-save="14" class="save"></button></div>
 </dialog>
 <dialog id="manual" aria-label="手动复制"><button class="close" aria-label="关闭">×</button>请选中并复制以下内容<textarea readonly rows="7"></textarea></dialog>
 <div id="notice" role="status"></div>

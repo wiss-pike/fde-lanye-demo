@@ -154,6 +154,16 @@ window.addEventListener('hashchange',()=>{
     $(location.hash).scrollIntoView();
   }
 });
+function showNearby(){
+  if($('#activities').hidden)filters[0].click();
+}
+all('a[href="#nearby"]').forEach(a=>a.addEventListener('click',showNearby));
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#nearby' && $('#activities').hidden){
+    showNearby();
+    $('#nearby').scrollIntoView();
+  }
+});
 function highlight(){
   const active=links.filter(a=>!$(a.hash).hidden && $(a.hash).getBoundingClientRect().top<=110).pop();
   links.forEach(a=>{
@@ -215,6 +225,142 @@ all('[data-go]').forEach(btn=>btn.onclick=()=>{
   target.querySelector('.save').focus({preventScroll:true});
 });
 
+// 保持旧版 0–14 的行程编号不变。14 是已有的溪谷散步，新增目的地只追加。
+const outings=[
+  {
+    id:14,name:'澜也酒店与溪谷',region:'酒店内',area:'河北兴隆 · 雾灵山镇眼石村',time:'45–90 分钟',
+    photo:'valley',alt:'庭院树荫下的木桥',tag:'抵达日',
+    intro:'沿着木桥走回庭院，把抵达后的第一段时间留给山谷。',
+    walk:'办好入住后，先问清庭院当天开放的范围。沿木桥走一小圈，听听溪水，再到茶室歇脚。如果晚上想泡汤，先问管家当日场次，再决定用餐时间。',
+    tip:'雨天可改在休息厅看窗景。汤泉是否包含在房费里、儿童能否入场，请向酒店确认。',
+    dest:'阿那亚澜也酒店',point:'117.506545,40.532502',
+    ref:'阿那亚 · 雾灵山',url:'https://www.aranya.cc/wen-lu-du-jia/wu-ling-shan.html'
+  },
+  {
+    id:15,name:'兴隆溶洞',region:'兴隆',area:'河北兴隆 · 雾灵山镇陶家台村',time:'1–2 小时',
+    photo:'cave',alt:'洞壁上的钟乳石与层叠沉积',tag:'亲子探索',
+    intro:'从山林走进地下，找一找像帘幕一样垂下来的钟乳石。',
+    walk:'沿开放步道走，先看从洞顶向下生长的钟乳石，再找地面向上的石笋。带孩子来，可以让他们挑一处最像水帘的石壁，听听讲解员怎么解释它的形成。',
+    tip:'景区有过施工闭园公告。出发前请确认是否接待、入洞批次和推车通行条件。洞内可能湿滑，请穿防滑鞋，勿触摸沉积物。',
+    dest:'兴隆溶洞',point:'117.494431,40.491082',flag:'先确认开园',
+    ref:'兴隆县政府 · 景区规划',url:'https://www.hbxl.gov.cn/attach/0/490142479c5a42e297c8f454715cabef.pdf#page=6',
+    check:'https://gs.ctrip.com/html5/you/sight/xinglong2528/1730160.html'
+  },
+  {
+    id:16,name:'兴隆山景区',region:'兴隆',area:'河北兴隆 · 大水泉乡迷子地村',time:'3–5 小时',
+    photo:'cliff',alt:'山崖间的栈道与谷地',tag:'山间栈道',
+    intro:'沿着岩壁转过一道弯，峡谷就换了一个角度。',
+    walk:'从景区停车场按指引前往游客换乘中心，先了解当日可走的线路。选一段开放栈道，近看岩壁的断面和缝隙，再到观景处看两侧山峰的落差。',
+    tip:'这里是承德兴隆山，和酒店所在的雾灵山分属不同景区。先确认季节运营、换乘和返程安排。同行人如果畏高，提前询问绕开高空项目的路线。',
+    dest:'承德兴隆山景区停车场',point:'117.832928,40.482482',
+    ref:'北京旅游网 · 兴隆山',url:'https://s.visitbeijing.com.cn/attraction/120928'
+  },
+  {
+    id:17,name:'金山岭长城',region:'滦平',area:'河北承德 · 滦平县',time:'3–4 小时',
+    photo:'jinshanling',alt:'山脊上连绵起伏的城墙与敌楼',tag:'长城摄影',
+    intro:'在开阔处看敌楼连成一线，走近了再细看砖墙和窗洞。',
+    walk:'到游客中心确认出入口和摆渡安排，按体力选一段开放城墙往返。沿途找一处视野好的平台，把最近的敌楼放在前景，等远山和城墙的明暗层次变清楚。',
+    tip:'冬春淡季正门、东门及部分敌楼的开放时段有差别。记下末班摆渡和最晚出园时间，给下山留足时间。',
+    dest:'金山岭长城游客中心',point:'117.248137,40.697156',
+    ref:'滦平县政府 · 冬春游览提示',url:'https://www.lpx.gov.cn/art/2026/12/14/art_3424_1132917.html'
+  },
+  {
+    id:18,name:'古北水镇',region:'密云',area:'北京密云 · 古北口镇',time:'3–5 小时',
+    photo:'gubei',alt:'暮色里的水镇、塔楼和河面倒影',tag:'水岸夜景',
+    intro:'午后沿河走过石桥，等灯影一点点落在水面上。',
+    walk:'先在河边记住一座桥，再挑一条支巷慢慢逛。傍晚回到同一座桥，从原来的角度拍一次亮灯后的倒影。想轻松一点，可以把登长城留给另一天。',
+    tip:'水镇与司马台长城的游览项目和票种需分别核对。夜间活动以当日安排为准，提前确认停车位置与回程交通。',
+    dest:'古北水镇游客接待中心',point:'117.268890,40.646009',
+    ref:'密云区文旅局 · 古北水镇',url:'https://www.bjmy.gov.cn/stmy/mywl/lvjq/202301/t20230103_95391.html'
+  },
+  {
+    id:19,name:'司马台长城',region:'密云',area:'北京密云 · 古北水镇一带',time:'2–3 小时',
+    photo:'simatai',alt:'长城石阶和山顶敌楼，楼段示意',tag:'登高远望',
+    intro:'从水镇抬头看山，再从城墙上回望山谷。',
+    walk:'导航先到古北水镇游客接待中心，按景区指引前往长城检票处。根据开放楼段和体力选折返点。若还要逛水镇，可以先登城，再把下午的时间留给街巷。',
+    tip:'只走景区正式开放段。不要从西段自行穿越。日游、夜游和索道安排需分别确认。配图仅作长城景观参考，不代表当前开放楼段。',
+    dest:'古北水镇游客接待中心',point:'117.268890,40.646009',
+    ref:'北京市政府 · 司马台开放范围',url:'https://www.beijing.gov.cn/hudong/gfxwjzj/qjfkxx/202607/t20260706_4749143.html'
+  },
+  {
+    id:20,name:'东极仙谷自然风景区',region:'密云',area:'北京密云 · 新城子镇花园村',time:'按季节安排',
+    photo:'dongji',alt:'花园村山脚的民居，村落环境参考',tag:'山林漫步',flag:'季节性开放',
+    intro:'春天看山花，秋天看坡面上的树叶一层层变色。',
+    walk:'景区位于雾灵山北麓。确认开园后，先在入口了解开放范围，选一段林间步道往返。春季可以留意坡面的花期，秋季适合在开阔处看落叶松和桦树。图中为花园村周边环境，非景区入口。',
+    tip:'冬季请先确认营业和森林防火安排。休园时可收藏到下一次出游，不要进入封闭区域。',
+    dest:'东极仙谷自然风景区',point:'117.497174,40.645669',
+    ref:'新城子镇政府 · 东极仙谷',url:'https://www.bjmy.gov.cn/stmy/zjmy/zjgk/xczz/lyxx/202301/t20230103_192304.html',
+    check:'https://gs.ctrip.com/html5/you/sight/beijing1/67052.html'
+  }
+];
+const guideModal=$('#outing');
+const nearby=outings.slice(1);
+const onsiteCount=data.length;
+for(const place of nearby)data[place.id]=[3,place.name];
+
+function directions(place){
+  return 'https://uri.amap.com/navigation?to='+place.point+','+encodeURIComponent(place.dest)+'&mode=car&coordinate=gaode';
+}
+function showOuting(place){
+  const picture=$('#outing img');
+  picture.src=photoPath(place.photo);
+  picture.alt=place.alt;
+  $('#outingTitle').textContent=place.name;
+  $('#outingMeta').textContent=place.area+' · '+place.time;
+  $('#outingWalk').textContent=place.walk;
+  $('#outingTip').textContent=place.tip;
+  $('#destination').textContent='导航终点 · '+place.dest;
+  $('#navigate').href=directions(place);
+  $('#outSource').href=place.url;
+  $('#outSource').textContent=place.ref+' ↗';
+  $('#outCheck').hidden=!place.check;
+  $('#outCheck').href=place.check||place.url;
+  $('#outSave').dataset.save=place.id;
+  render();
+  guideModal.showModal();
+  guideModal.scrollTop=0;
+}
+$('#excursions').innerHTML=nearby.map(p=>
+  '<article data-region="'+p.region+'"><button class="readGuide" aria-label="查看'+p.name+'详情">'+
+  '<img loading="lazy" src="'+photoPath(p.photo)+'" alt="'+p.alt+'"><span>'+p.tag+'</span>'+
+  '<small>'+p.area+'</small><h3>'+p.name+'</h3><p>'+p.intro+'</p></button>'+
+  '<div class="guideMeta">'+(p.flag||'建议游玩')+' · '+p.time+'</div>'+
+  '<div class="guideActions"><button class="pill" data-open="'+p.id+'">查看详情</button>'+
+  '<button class="save" data-save="'+p.id+'"></button></div></article>'
+).join('');
+all('#excursions article').forEach((card,i)=>{
+  card.querySelector('.readGuide').onclick=card.querySelector('[data-open]').onclick=()=>showOuting(nearby[i]);
+});
+$('#valleyInfo').onclick=()=>showOuting(outings[0]);
+const guideFilters=all('#guideFilters button');
+guideFilters.forEach(btn=>btn.onclick=()=>{
+  guideFilters.forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  all('#excursions article').forEach(card=>card.hidden=!!btn.value && card.dataset.region!==btn.value);
+});
+function refreshStops(){
+  const selected=plan.items.map(id=>outings.find(p=>p.id===id)).filter(Boolean);
+  $('#stopList').hidden=!selected.length;
+  $('#stops').replaceChildren(...selected.map(p=>{
+    const row=document.createElement('div');
+    const info=document.createElement('button');
+    info.textContent=p.name+' ›';
+    info.onclick=()=>showOuting(p);
+    const route=document.createElement('a');
+    route.href=directions(p);
+    route.rel='noopener';
+    route.target='_blank';
+    route.textContent='导航 ↗';
+    route.setAttribute('aria-label','导航至'+p.dest);
+    const remove=document.createElement('button');
+    remove.textContent='移除';
+    remove.setAttribute('aria-label','移除'+p.name);
+    remove.onclick=()=>changeItem(p.id);
+    row.append(info,route,remove);
+    return row;
+  }));
+}
+
+
 // 行程只存日期、房型和体验编号。
 const planner=$('#planner'), arrive=$('#arrive'), leave=$('#leave'), room=$('#room');
 const key='lanye-plan-v2', day=86400000;
@@ -226,7 +372,7 @@ let plan=defaults(), backup, timer;
 function notify(text){
   clearTimeout(timer);
   const notice=$('#notice');
-  (document.querySelector('dialog[open]')||document.body).append(notice);
+  (guideModal.open?guideModal:planner.open?planner:document.body).append(notice);
   notice.textContent=text;
   timer=setTimeout(()=>notice.textContent='',2500);
 }
@@ -264,6 +410,7 @@ function render(){
   const total=plan.items.length+Number(!!plan.room);
   $('#count').textContent=total?' · '+total:'';
   all('#choices button').forEach((btn,i)=>btn.setAttribute('aria-pressed',plan.items.includes(i+3)));
+  refreshStops();
   try{localStorage.setItem(key,JSON.stringify(plan))}catch{storageWarning()}
 }
 function changeItem(i){
@@ -274,7 +421,7 @@ function changeItem(i){
   }
   render();
 }
-$('#choices').innerHTML=data.slice(3).map(row=>'<button>'+row[1]+'</button>').join('');
+$('#choices').innerHTML=data.slice(3,onsiteCount).map(row=>'<button>'+row[1]+'</button>').join('');
 all('#choices button').forEach((btn,i)=>btn.onclick=()=>changeItem(i+3));
 all('[data-save]').forEach(btn=>btn.onclick=()=>{
   const i=Number(btn.dataset.save);
@@ -322,7 +469,8 @@ render();
 const hotel='阿那亚澜也酒店', address=$('#address').textContent;
 function summary(){
   return [validDates()?plan.start+' 至 '+plan.end+'（'+nights()+' 晚）':'',
-    plan.room?'意向房型为'+plan.room:'',plan.items.length?'想体验'+titles(plan.items):''].filter(Boolean).join('，');
+    plan.room?'意向房型为'+plan.room:'',plan.items.some(i=>i<onsiteCount)?'想体验'+titles(plan.items.filter(i=>i<onsiteCount)):'',
+    plan.items.some(i=>i>=onsiteCount)?'周边游玩计划为'+titles(plan.items.filter(i=>i>=onsiteCount)):''].filter(Boolean).join('，');
 }
 function checkPlan(){
   if((plan.start||plan.end)&&!validDates()){
@@ -439,5 +587,6 @@ mapBox.onpointermove=e=>{
 mapBox.onlostpointercapture=()=>{drag=null};
 window.addEventListener('resize',paintMap);
 paintMap();
+
 
 
