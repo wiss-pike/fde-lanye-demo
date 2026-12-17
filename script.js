@@ -4,8 +4,8 @@ const all = selector => [...document.querySelectorAll(selector)];
 const data = [
  [1,'大床房','Double Room','🛏️','想把周末留给两个人？先看看大床房。','双人出游','慢周末'],
  [1,'双床房','Twin Room','🛌','和朋友结伴来山里，想分床休息可以选这间。','朋友同行','分床休息'],
- [1,'套房','Suite','🛋️','带家人出游？可以先向酒店确认套房的入住人数。','家庭出游','同行计划'],
- [2,'露天风吕汤泉','Open-air Bath','♨️','在山谷里泡一池露天汤泉。入场前，先向管家确认当日场次及房费是否含汤泉。','露天泡汤','山谷'],
+ [1,'套房','Suite','🛋️','带家人一起出游，点开相册看看套房的茶席和卧室。','家庭出游','同行计划'],
+ [2,'露天风吕汤泉','Open-air Bath','♨️','在雾灵山下泡一池露天风吕，泡完去茶室坐坐，给自己留一个慢下午。','露天泡汤','山谷'],
  [2,'SPA 与冥想','Spa & Meditation','🌿','想静一静，可以去瑜伽冥想空间，或为自己留一点做 SPA 的时间。','瑜伽','冥想'],
  [3,'庭院与茶室','Garden & Tea','🍵','在庭院散步，找个喜欢的角度拍照。走累了，再去茶室坐坐。','庭院散步','喝茶'],
  [3,'咖啡与烘焙','Coffee & Bakery','☕','留一个下午给咖啡和烘焙，和老朋友慢慢聊聊近况。','咖啡厅','烘焙'],
@@ -13,10 +13,10 @@ const data = [
  [3,'提灯夜游','Lantern Walk','🏮','入夜后提灯走走，和同行的人聊聊天，给这一天留点散步的时间。','夜游','散步'],
  [3,'亲子时光','Family Time','🧸','把时间交给小朋友，一起逛亲子中心，再到儿童乐园玩一会儿。','亲子中心','儿童乐园'],
  [3,'运动与欢唱','Sports & Karaoke','🏓','想运动就去健身房，或者约朋友打乒乓球。想唱歌就去 KTV。','健身房','KTV'],
- [3,'日出云海','Sunrise','🌄','想看日出云海，记得提前向酒店确认观景地点和出发时间。能否遇见云海要看天气。' ,'清晨','观景'],
- [2,'健身房','Fitness','🏋️','住店时也能保持运动习惯。携程列为免费设施，开放安排以酒店确认为准。','室内','健身'],
- [3,'折纸体验','Origami','🕊️','想和孩子一起动手做点东西，可以向管家询问当天的折纸体验和报名方式。','手作','亲子'],
- [3,'溪谷散步','Valley Walk','🌿','抵达后先问问庭院哪些地方可以通行。沿木桥慢慢走一圈，再回茶室坐坐。','庭院','散步']
+ [3,'日出云海','Sunrise','🌄','清晨登上山顶，等第一束阳光照进溪谷。天气合适时，还能看到云海。' ,'清晨','观景'],
+ [2,'健身房','Fitness','🏋️','想保持运动习惯，可以到室内健身房锻炼，再去庭院走一走。','室内','健身'],
+ [3,'折纸体验','Origami','🕊️','和孩子一起折纸，从挑一张喜欢的纸开始，一步步折出形状。','手作','亲子'],
+ [3,'溪谷散步','Valley Walk','🌿','沿木桥慢慢走一圈，再回茶室坐坐。','庭院','散步']
 ];
 const reveal = new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('seen');reveal.unobserve(target)}
@@ -97,17 +97,18 @@ all('dialog').forEach(d=>{
 });
 
 
-const photos={4:'spa',6:'coffee',9:'kids',12:'gym',14:'creek'};
+const photos={3:'stream',4:'spa',6:'coffee',9:'kids',12:'gym',14:'creek'};
 function cover(id,icon){
   const photo=photos[id];
   if(!photo)return '<i>'+icon+'</i>';
   const idx=gallery.findIndex(row=>row[0]===photo);
-  return '<button class="photo" data-picture="'+idx+'"><img loading="lazy" src="'+photoPath(photo)+'" alt="'+gallery[idx][1]+'"><span>查看大图 ↗</span></button>';
+  return '<button class="photo" data-picture="'+idx+'"><img loading="lazy" src="'+photoPath(photo)+'" alt="'+gallery[idx][1]+'"><span>'+(id===3?'园区溪流 · ':'')+'查看大图 ↗</span></button>';
 }
 const markup=data.map(([type,title,en,icon,copy,...tags],i)=>
   '<article id="item'+i+'">'+(type===1?roomPhoto(i):cover(i,icon))+'<h3>'+title+'</h3><small>'+en+'</small><p>'+copy+
-  (type===1?'价格以在线预订系统为准。':'')+'</p><div>'+tags.map(tag=>'<span>'+tag+'</span>').join('')+
-  '</div><button class="save" data-save="'+i+'" aria-pressed="false"></button><a class="pill" href="#contact" data-index="'+i+'">'+(type===1?'咨询此房型':'想体验这个')+'</a></article>');
+  '</p><div>'+tags.map(tag=>'<span>'+tag+'</span>').join('')+
+  '</div>'+(i===0?'<div class="saveHint">加入行程只是收藏意向，不等于订房</div>':'')+
+  '<button class="save" data-save="'+i+'" aria-pressed="false"></button><a class="pill" href="#contact" data-index="'+i+'">'+(type===1?'咨询此房型':'想体验这个')+'</a></article>');
 const groups={rooms:[0,1,2],dining:[6,7,5],wellness:[3,4,12],activities:[8,9,10,11,13,14]};
 for(const [id,indices] of Object.entries(groups)){
   $('#'+id+' .grid').innerHTML=indices.map(i=>markup[i]).join('');
@@ -165,9 +166,10 @@ window.addEventListener('hashchange',()=>{
   }
 });
 function highlight(){
-  const active=links.filter(a=>!$(a.hash).hidden && $(a.hash).getBoundingClientRect().top<=110).pop();
+  const active=links.filter(a=>!a.closest('[hidden]')&&!$(a.hash).closest('[hidden]')&&
+    (!a.classList.contains('mobileOnly')||innerWidth<980)&&$(a.hash).getBoundingClientRect().top<=110).pop();
   links.forEach(a=>{
-    if(a===active && $('#faq').getBoundingClientRect().top>110)a.setAttribute('aria-current','location');
+    if(a===active && (innerWidth<980||$('#faq').getBoundingClientRect().top>110))a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
 }
@@ -231,8 +233,8 @@ const outings=[
     id:14,name:'澜也酒店与溪谷',region:'酒店内',area:'河北兴隆 · 雾灵山镇眼石村',time:'45–90 分钟',
     photo:'valley',alt:'庭院树荫下的木桥',tag:'抵达日',
     intro:'沿着木桥走回庭院，把抵达后的第一段时间留给山谷。',
-    walk:'办好入住后，先问清庭院当天开放的范围。沿木桥走一小圈，听听溪水，再到茶室歇脚。如果晚上想泡汤，先问管家当日场次，再决定用餐时间。',
-    tip:'雨天可改在休息厅看窗景。汤泉是否包含在房费里、儿童能否入场，请向酒店确认。',
+    walk:'办好入住后，沿庭院的木桥走一圈，听听溪水，再到茶室歇脚。傍晚可以去泡汤，入夜后提灯散步。',
+    tip:'雨天可改在休息厅看窗景。',
     dest:'阿那亚澜也酒店',point:'117.506545,40.532502',
     ref:'阿那亚 · 雾灵山',url:'https://www.aranya.cc/wen-lu-du-jia/wu-ling-shan.html'
   },
@@ -260,9 +262,9 @@ const outings=[
     photo:'jinshanling',alt:'山脊上连绵起伏的城墙与敌楼',tag:'长城摄影',
     intro:'在开阔处看敌楼连成一线，走近了再细看砖墙和窗洞。',
     walk:'到游客中心确认出入口和摆渡安排，按体力选一段开放城墙往返。沿途找一处视野好的平台，把最近的敌楼放在前景，等远山和城墙的明暗层次变清楚。',
-    tip:'冬春淡季正门、东门及部分敌楼的开放时段有差别。记下末班摆渡和最晚出园时间，给下山留足时间。',
+    tip:'冬春淡季（春节假期除外），正门、东门和东五眼楼、桃春楼的开放时段有调整。下山前留意返程摆渡。',
     dest:'金山岭长城游客中心',point:'117.248137,40.697156',
-    ref:'滦平县政府 · 冬春游览提示',url:'https://www.lpx.gov.cn/art/2026/12/14/art_3424_1132917.html'
+    ref:'滦平县政府 · 2026年12月14日冬春公告',url:'https://www.lpx.gov.cn/art/2026/12/14/art_3424_1132917.html'
   },
   {
     id:18,name:'古北水镇',region:'密云',area:'北京密云 · 古北口镇',time:'3–5 小时',
@@ -306,7 +308,7 @@ function showOuting(place){
   picture.src=photoPath(place.photo);
   picture.alt=place.alt;
   $('#outingTitle').textContent=place.name;
-  $('#outingMeta').textContent=place.area+' · '+place.time;
+  $('#outingMeta').textContent=place.area+' · '+(place.time.includes('小时')||place.time.includes('分钟')?'建议游玩 ':'')+place.time;
   $('#outingWalk').textContent=place.walk;
   $('#outingTip').textContent=place.tip;
   $('#destination').textContent='导航终点 · '+place.dest;
@@ -337,54 +339,81 @@ guideFilters.forEach(btn=>btn.onclick=()=>{
   guideFilters.forEach(x=>x.setAttribute('aria-pressed',x===btn));
   all('#excursions article').forEach(card=>card.hidden=!!btn.value && card.dataset.region!==btn.value);
 });
-function refreshStops(){
-  const selected=plan.items.map(id=>outings.find(p=>p.id===id)).filter(Boolean);
-  $('#stopList').hidden=!selected.length;
-  $('#stops').replaceChildren(...selected.map(p=>{
+function dateLabel(value,year=true){
+  const [y,m,d]=value.split('-').map(Number);
+  return (year?y+'年':'')+m+'月'+d+'日';
+}
+function dateRange(){
+  return dateLabel(plan.start)+'至'+dateLabel(plan.end,plan.start.slice(0,4)!==plan.end.slice(0,4));
+}
+function refreshPlanRows(){
+  const ids=[...plan.items].sort((a,b)=>Number(a>=onsiteCount)-Number(b>=onsiteCount));
+  if(plan.room)ids.unshift(data.findIndex(row=>row[1]===plan.room));
+  const when=validDates()?dateRange()+'，共'+nights()+'晚':
+    !plan.start&&!plan.end?'还没选日期':plan.start&&plan.end?'请检查日期':'日期还没选全';
+  const choices=ids.map(i=>data[i][1]).join(' + ');
+  $('#recap').textContent=validDates()?'你选了：'+[when,choices].filter(Boolean).join('，')+'。':
+    when+'。'+(choices?'已选：'+choices+'。':'');
+  const list=$('#planRows');
+  list.replaceChildren();
+  for(const id of ids){
     const row=document.createElement('div');
-    const info=document.createElement('button');
-    info.textContent=p.name+' ›';
-    info.onclick=()=>showOuting(p);
-    const route=document.createElement('a');
-    route.href=directions(p);
-    route.rel='noopener';
-    route.target='_blank';
-    route.textContent='导航 ↗';
-    route.setAttribute('aria-label','导航至'+p.dest);
+    const place=outings.find(p=>p.id===id);
+    const category=id<3?'房型':id<onsiteCount?'体验':'景点';
+    row.dataset.category=category;
+    const kind=document.createElement('span');
+    kind.textContent=category;
+    const name=document.createElement(place?'button':'strong');
+    name.textContent=data[id][1];
+    row.append(kind,name);
+    if(place){
+      name.onclick=()=>showOuting(place);
+      name.setAttribute('aria-label','查看'+place.name+'详情');
+      const route=document.createElement('a');
+      route.href=directions(place);
+      route.rel='noopener';
+      route.target='_blank';
+      route.textContent='导航 ↗';
+      route.setAttribute('aria-label','导航至'+place.dest);
+      row.append(route);
+    }
     const remove=document.createElement('button');
+    remove.className='remove';
     remove.textContent='移除';
-    remove.setAttribute('aria-label','移除'+p.name);
-    remove.onclick=()=>changeItem(p.id);
-    row.append(info,route,remove);
-    return row;
-  }));
+    remove.setAttribute('aria-label','移除'+data[id][1]);
+    remove.onclick=()=>toggleSaved(id);
+    row.append(remove);
+    list.append(row);
+  }
+  if(!ids.length)list.textContent='从页面上选择房型、体验或景点，就能在这里一起查看。';
+  $('#clear').hidden=!ids.length&&!plan.start&&!plan.end;
 }
 
-
 // 行程只存日期、房型和体验编号。
-const planner=$('#planner'), arrive=$('#arrive'), leave=$('#leave'), room=$('#room');
+const planner=$('#planner'), arrive=$('#arrive'), leave=$('#leave');
 const key='lanye-plan-v2', day=86400000;
 const today=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const nextDay=date=>new Date(Date.parse(date)+day).toISOString().slice(0,10);
 const titles=ids=>ids.map(id=>data[id][1]).join('、');
 const defaults=()=>({start:'',end:'',room:'',items:[]});
 let plan=defaults(), backup, timer;
-function notify(text){
+function notify(text,trigger){
   clearTimeout(timer);
   const notice=$('#notice');
   (guideModal.open?guideModal:planner.open?planner:document.body).append(notice);
   notice.textContent=text;
+  notice.classList.toggle('above',!!trigger && trigger.getBoundingClientRect().bottom>innerHeight-110);
   timer=setTimeout(()=>notice.textContent='',2500);
 }
 function restore(saved){
   arrive.value=saved?.start||'';
   leave.value=saved?.end||'';
-  room.value=saved?.room||'';
+  const room=rooms.some((_,i)=>data[i][1]===saved?.room)?saved.room:'';
   const items=Array.isArray(saved?.items)?saved.items.filter(i=>Number.isInteger(i)&&i>=3&&i<data.length):[];
-  plan={start:arrive.value,end:leave.value,room:room.value,items:[...new Set(items)]};
+  plan={start:arrive.value,end:leave.value,room,items:[...new Set(items)]};
 }
 function storageWarning(){
-  $('#storage').textContent='浏览器禁止本地保存，关闭页面后行程会丢失。预订时需重新选择日期和房型。';
+  $('#storage').textContent='浏览器禁止本地保存，关闭页面后行程会丢失。';
 }
 try{restore(JSON.parse(localStorage.getItem(key)))}catch{storageWarning()}
 function validDates(){
@@ -396,6 +425,9 @@ function nights(){
 function render(){
   arrive.min=today();
   leave.min=nextDay(plan.start>=today() && plan.start.length===10?plan.start:today());
+  for(const field of [arrive,leave]){
+    field.nextElementSibling.textContent=field.value?dateLabel(field.value):'选择日期';
+  }
   const dates=validDates();
   $('#nights').textContent=dates?'共 '+nights()+' 晚':
     plan.start && plan.start<today()?'入住日期不能早于今天':
@@ -409,29 +441,28 @@ function render(){
   });
   const total=plan.items.length+Number(!!plan.room);
   $('#count').textContent=total?' · '+total:'';
-  all('#choices button').forEach((btn,i)=>btn.setAttribute('aria-pressed',plan.items.includes(i+3)));
-  refreshStops();
+  refreshPlanRows();
   try{localStorage.setItem(key,JSON.stringify(plan))}catch{storageWarning()}
 }
 function changeItem(i){
   if(i<3){
-    room.value=plan.room=plan.room===data[i][1]?'':data[i][1];
+    plan.room=plan.room===data[i][1]?'':data[i][1];
   }else{
     plan.items=plan.items.includes(i)?plan.items.filter(id=>id!==i):[...plan.items,i];
   }
   render();
 }
-$('#choices').innerHTML=data.slice(3,onsiteCount).map(row=>'<button>'+row[1]+'</button>').join('');
-all('#choices button').forEach((btn,i)=>btn.onclick=()=>changeItem(i+3));
-all('[data-save]').forEach(btn=>btn.onclick=()=>{
-  const i=Number(btn.dataset.save);
+function toggleSaved(i){
   changeItem(i);
-  notify(data[i][1]+(btn.getAttribute('aria-pressed')==='true'?'已加入行程':'已移出行程'));
-});
+  const saved=i<3?plan.room===data[i][1]:plan.items.includes(i);
+  const trigger=guideModal.open?$('#outSave'):$('article [data-save="'+i+'"]');
+  notify(data[i][1]+(saved?'已加入行程':'已移出行程'),planner.open&&!guideModal.open?null:trigger);
+}
+all('[data-save]').forEach(btn=>btn.onclick=()=>toggleSaved(Number(btn.dataset.save)));
 function openPlan(){
   render();
   planner.showModal();
-  planner.scrollTop=0;
+  $('.planBody').scrollTop=0;
 }
 $('#trip').onclick=openPlan;
 const ideas=[[5,3,8],[10,7],[7,9,5]];
@@ -447,10 +478,18 @@ all('#ideas article').forEach((el,i)=>{
 });
 arrive.max='9999-12-30';
 leave.max='9999-12-31';
-arrive.onchange=leave.onchange=room.onchange=()=>{
+// 只在键盘逐段编辑时露出原生日期字段，便于看清光标所在位置。
+for(const field of [arrive,leave]){
+  field.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){
+      if(field.showPicker){e.preventDefault();field.showPicker()}
+    }else if(/^(\d|Arrow\w+|Delete|Backspace)$/.test(e.key))field.classList.add('typing');
+  };
+  field.onblur=field.onpointerdown=()=>field.classList.remove('typing');
+}
+arrive.onchange=leave.onchange=()=>{
   plan.start=arrive.value;
   plan.end=leave.value;
-  plan.room=room.value;
   render();
 };
 $('#clear').onclick=()=>{
@@ -468,7 +507,7 @@ render();
 
 const hotel='阿那亚澜也酒店', address=$('#address').textContent;
 function summary(){
-  return [validDates()?plan.start+' 至 '+plan.end+'（'+nights()+' 晚）':'',
+  return [validDates()?dateRange()+'（'+nights()+' 晚）':'',
     plan.room?'意向房型为'+plan.room:'',plan.items.some(i=>i<onsiteCount)?'想体验'+titles(plan.items.filter(i=>i<onsiteCount)):'',
     plan.items.some(i=>i>=onsiteCount)?'周边游玩计划为'+titles(plan.items.filter(i=>i>=onsiteCount)):''].filter(Boolean).join('，');
 }
@@ -484,29 +523,47 @@ function checkPlan(){
   return true;
 }
 $('#ask').onclick=e=>{
-  if(!checkPlan()){e.preventDefault();return}
+  e.preventDefault();
+  if(!checkPlan())return;
   prefill('我想咨询以下行程。'+summary()+'。');
   planner.close();
+  message.scrollTop=0;
+  message.scrollIntoView({block:'center'});
+  message.classList.add('filled');
+  setTimeout(()=>message.classList.remove('filled'),2600);
+  notify('已带入你的行程');
 };
+const copyDialog=$('#manual'),copyField=$('#manual textarea'),confirmCopy=$('#confirmCopy');
+function previewCopy(text,manual=false){
+  $('#copyTitle').textContent=manual?'请手动复制以下内容':'行程预览';
+  confirmCopy.hidden=manual;
+  copyField.value=text;
+  if(!copyDialog.open)copyDialog.showModal();
+  copyField.scrollTop=0;
+  if(manual){copyField.focus();copyField.select()}
+}
 async function copy(text,success){
   try{
     await navigator.clipboard.writeText(text);
+    copyDialog.close();
     notify(success);
   }catch{
-    const field=$('#manual textarea');
-    field.value=text;
-    $('#manual').showModal();
-    field.focus();
-    field.select();
+    previewCopy(text,true);
   }
 }
+confirmCopy.onclick=()=>copy(copyField.value,'行程已复制，可发给同行人');
 $('#copyAddress').onclick=()=>copy(address,'酒店地址已复制');
 $('#copyInquiry').onclick=()=>{
   if(!message.value.trim()){error(message,'请填写咨询需求');message.focus();return}
   copy(message.value.trim(),'需求已复制，未附带姓名和手机号');
 };
 $('#copyPlan').onclick=()=>{
-  if(checkPlan())copy([hotel+' · 出行计划（未预订）',summary(),address,'订房电话 +8620-86009099','其他咨询 +86-314-5659999',$('.actions a').href].join('\n'),'已复制，可发给同行人');
+  if(!checkPlan())return;
+  const details=[hotel+' · 出行计划（未预订）',validDates()?dateRange()+'（'+nights()+'晚）':'还没选日期',
+    '房型：'+(plan.room||'未选择'),'体验：'+(titles(plan.items.filter(i=>i<onsiteCount))||'未选择'),
+    '景点：'+(titles(plan.items.filter(i=>i>=onsiteCount))||'未选择'),
+    address,'订房电话 +8620-86009099','其他咨询 +86-314-5659999',$('.actions a').href];
+  previewCopy(details.join('\n'));
 };
 
 // RFC 5545 的全天事件以离店当天为排他结束日期，按 UTF-8 字节折行。
@@ -536,6 +593,7 @@ $('#calendar').onclick=()=>{
   a.href=url;
   a.download='澜也酒店-住宿计划.ics';
   a.click();
+  notify('日历文件已导出，含入住和离店日期，共'+nights()+'晚');
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 };
 

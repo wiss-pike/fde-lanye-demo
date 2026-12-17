@@ -135,7 +135,7 @@ figcaption button{pointer-events:auto}
 .photo{position:relative;aspect-ratio:1.64;width:calc(100% + 56px);margin:-28px -28px 4px;height:auto;border-radius:19px 19px 0 0;overflow:hidden}
 .photo span{position:absolute;bottom:12px;right:8px;color:#fff;background:#14190f9c;border:none;padding:3px 11px}
 .save{margin-top:20px;min-height:42px;background:#f1f2e9;color:var(--olive);font-size:14px}
-.save[aria-pressed=true],#choices [aria-pressed=true]{background:var(--olive);color:#fff}
+.save[aria-pressed=true]{background:var(--olive);color:#fff}
 .save:hover{box-shadow:inset 0 0 0 1px var(--sage)}
 #ideas .pill{margin-top:24px}
 .tools,.pair,.formActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -152,19 +152,54 @@ dialog::backdrop{background:#141a14b8;backdrop-filter:blur(5px)}
 #viewer{padding:0;background:#151913;color:white;width:fit-content;max-width:min(1180px,96vw);border-radius:16px}
 #viewer img{display:block;max-width:100%;max-height:74dvh;object-fit:contain;margin:auto}
 #viewer .arrows{justify-content:space-between;padding:12px;font-size:14px;text-align:center}
-#planner{font-size:14px}
-#planner h2{font-size:27px}
-.pair{margin:16px 0 5px}
+#planner{font-size:14px;padding:0;max-height:calc(100dvh - 24px);overflow:hidden}
+#planner[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.planHead,.planFoot{padding:14px 20px}
+.planHead{position:relative;border-bottom:1px solid var(--line)}
+#planner h2{font-size:25px;margin:2px 0 0}
+.planHead .close{top:calc(50% - 20px);width:40px;height:40px}
+.planBody{overflow:auto;overscroll-behavior:contain;padding:14px 20px 8px}
+#recap{padding:10px 13px;border-radius:13px;background:#edf1e3;color:var(--olive);line-height:1.65;font-weight:500}
+.planBody .pair{margin:10px 0 4px}
 .pair label{min-width:0}
-select,input[type=date]{min-width:0;width:100%;height:44px;border:1px solid var(--line);background:var(--bg);font:inherit;color:var(--ink);padding:6px;border-radius:10px;margin-top:5px}
-#nights{margin-bottom:10px;color:#905912}
-#planner h4{margin:16px 0 9px;font-weight:500}
-#choices{display:flex;gap:7px;flex-wrap:wrap}
-#choices button{font-size:13px;padding:6px 12px;background:#eeeee3;color:#3f4f29}
-#choices button[aria-pressed=true]{color:white;background:var(--olive)}
-#clear,#undo{padding:10px 10px 0;font-size:13px;text-decoration:underline}
+.dateField{display:block;position:relative;margin-top:4px}
+.dateField input{margin:0;min-width:0;height:44px;padding:0 6px;font-size:14px;cursor:pointer}
+.dateField span{position:absolute;inset:1px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:var(--bg);border-radius:11px;pointer-events:none;font-size:clamp(12px,3.5vw,14px)}
+.dateField span:after{content:'';border:1px solid var(--sage);width:11px;height:10px;border-radius:3px;box-shadow:inset 0 3px var(--sage)}
+.dateField input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0}
+.dateField input.typing+span{visibility:hidden}
+#manual h3{margin:0 30px 15px 0;font-size:22px}
+#manual textarea{font-size:14px;max-height:54dvh;line-height:1.7}
+#confirmCopy{margin-top:16px;width:100%}
+form textarea{transition:background-color .35s,box-shadow .35s}
+form textarea.filled{background:var(--yellow);box-shadow:0 0 0 3px #b98a2f55;border-color:var(--gold)}
+#nights{margin-bottom:5px;color:#905912}
+#planRows{color:#626953}
+#planRows>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:49px}
+#planRows span{font-size:12px;color:#696e5a;flex:none}
+#planRows strong,#planRows button:not(.remove){flex:1;text-align:left;color:var(--ink);font-weight:500;padding:0}
+#planRows button:not(.remove){text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#planRows a,.remove{flex:none;font-size:13px;padding:10px 4px;color:var(--olive)}
+.remove{color:#95472d}
+.planTools{text-align:right}
+#clear,#undo{padding:8px 4px;font-size:13px;text-decoration:underline;color:#626953}
+.planFoot{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.planFoot .pill{min-height:44px}
+#bookHint{line-height:1.55;margin-top:8px;font-size:12px;text-wrap:pretty}
+@media(max-width:480px){
+ .planHead,.planBody,.planFoot{padding-inline:16px}
+ .planHead,.planFoot{padding-block:10px}
+}
+@media(max-height:500px){
+ .planHead small{display:none}
+ .planHead,.planFoot{padding-block:6px}
+ .planFoot .pair{gap:4px}
+ .planFoot .pill{min-height:36px}
+}
 #calendar:disabled{opacity:.5;cursor:default;background:none;color:inherit}
 #notice:not(:empty){position:fixed;z-index:10;bottom:32px;left:50%;transform:translateX(-50%);background:#242a20;color:white;font-size:14px;padding:10px 18px;border-radius:18px;width:max-content;max-width:90vw;pointer-events:none}
+#notice.above:not(:empty){top:86px;bottom:auto}
+#planner #notice:not(:empty){bottom:auto;top:50%;transform:translate(-50%,-50%)}
 @media(max-width:360px){
  .brand{letter-spacing:0}
  #trip{padding:7px 9px}
@@ -190,7 +225,7 @@ select,input[type=date]{min-width:0;width:100%;height:44px;border:1px solid var(
  .tools{grid-template-columns:repeat(4,1fr)}
  .formActions{grid-template-columns:1fr 1fr}
  #rooms{padding-top:70px}
- #planner{padding:30px}
+
 }
 @media(min-width:740px) and (max-width:890px){
  .intro p br{display:none}
@@ -205,10 +240,19 @@ select,input[type=date]{min-width:0;width:100%;height:44px;border:1px solid var(
 nav a{position:relative}
 nav a[aria-current]{color:var(--olive);font-weight:700}
 nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px;width:24px;left:calc(50% - 12px);height:2px;background:var(--gold)}
-@media(min-width:980px){nav{gap:clamp(18px,2.2vw,34px)}}
+#heroTip{margin-top:14px;font-size:clamp(12px,3.5vw,14px);line-height:1.7;color:#59624c;text-wrap:pretty}
+#heroTip span{display:block;font-size:12px;color:#697058;margin-top:3px}
+.saveHint{color:#656c54;font-size:13px;margin-top:14px}
+.saveHint+.save{margin-top:6px}
+@media(min-width:980px){
+ nav{gap:clamp(18px,2.2vw,34px)}
+ .mobileOnly{display:none}
+}
+@media(max-width:410px){#trip{padding:7px 9px;gap:3px}#trip svg{display:none}}
+@media(max-width:350px){.brand{font-size:14px;gap:4px}.brand svg{width:26px}#trip{font-size:12px}}
 @media(max-width:979px){
  #menu{display:grid}
- nav,nav.open{position:absolute;top:100%;background:var(--surface);padding:16px 20px 24px;box-shadow:var(--shadow);margin:0;gap:6px;grid-template-columns:repeat(3,1fr);text-align:center;max-height:75vh;overflow:auto}
+ nav,nav.open{position:absolute;top:100%;background:var(--surface);padding:16px 20px 24px;box-shadow:var(--shadow);margin:0;gap:6px;grid-template-columns:repeat(2,1fr);text-align:center;max-height:75vh;overflow:auto}
  nav{display:none}
  nav.open{display:grid}
  #trip{margin-left:auto}
@@ -327,9 +371,6 @@ nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px
 #destination{font-weight:600;font-size:14px}
 .outRefs{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;text-decoration:underline;color:#5e6f50;margin-top:10px}
 #outing .guideActions{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:14px 20px}
-#stops>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
-#stops button{padding:10px 0;text-align:left;color:var(--olive)}
-#stops button:last-child{font-size:13px;color:#8b503c}
 @media(min-width:700px){#excursions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){#excursions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){
