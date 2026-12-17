@@ -271,7 +271,7 @@ const outings=[
     photo:'gubei',alt:'暮色里的水镇、塔楼和河面倒影',tag:'水岸夜景',
     intro:'午后沿河走过石桥，等灯影一点点落在水面上。',
     walk:'先在河边记住一座桥，再挑一条支巷慢慢逛。傍晚回到同一座桥，从原来的角度拍一次亮灯后的倒影。想轻松一点，可以把登长城留给另一天。',
-    tip:'水镇与司马台长城的游览项目和票种需分别核对。夜间活动以当日安排为准，提前确认停车位置与回程交通。',
+    tip:'水镇和司马台长城的票种需分别核对。看夜景前，记好停车位置和返程时间。',
     dest:'古北水镇游客接待中心',point:'117.268890,40.646009',
     ref:'密云区文旅局 · 古北水镇',url:'https://www.bjmy.gov.cn/stmy/mywl/lvjq/202301/t20230103_95391.html'
   },
@@ -308,7 +308,8 @@ function showOuting(place){
   picture.src=photoPath(place.photo);
   picture.alt=place.alt;
   $('#outingTitle').textContent=place.name;
-  $('#outingMeta').textContent=place.area+' · '+(place.time.includes('小时')||place.time.includes('分钟')?'建议游玩 ':'')+place.time;
+  const duration=/小时|分钟/.test(place.time)?'建议游玩 '+place.time+'（不含往返）':place.time;
+  $('#outingMeta').textContent=place.area+' · '+duration;
   $('#outingWalk').textContent=place.walk;
   $('#outingTip').textContent=place.tip;
   $('#destination').textContent='导航终点 · '+place.dest;

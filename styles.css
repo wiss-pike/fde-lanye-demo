@@ -194,7 +194,7 @@ form textarea.filled{background:var(--yellow);box-shadow:0 0 0 3px #b98a2f55;bor
  .planHead small{display:none}
  .planHead,.planFoot{padding-block:6px}
  .planFoot .pair{gap:4px}
- .planFoot .pill{min-height:36px}
+ .planFoot .pill{min-height:40px}
 }
 #calendar:disabled{opacity:.5;cursor:default;background:none;color:inherit}
 #notice:not(:empty){position:fixed;z-index:10;bottom:32px;left:50%;transform:translateX(-50%);background:#242a20;color:white;font-size:14px;padding:10px 18px;border-radius:18px;width:max-content;max-width:90vw;pointer-events:none}
@@ -363,9 +363,9 @@ nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px
 .guideActions .save[aria-pressed=true]{color:var(--olive);background:#e5edda}
 #outing{padding:0;width:min(540px,100% - 24px)}
 #outing img{width:100%;height:clamp(142px,28dvh,265px);display:block;object-fit:cover}
-#outing .close{position:sticky;float:right;top:10px;right:10px;margin:0 10px -36px 0;box-shadow:var(--shadow)}
+#outing .close{position:sticky;float:right;top:10px;right:10px;margin:0 10px -40px 0;box-shadow:var(--shadow)}
 .outBody{padding:22px 22px 10px;font-size:15px}
-#outingMeta{font-size:13px;letter-spacing:.04em;color:#796026}
+#outingMeta{font-size:13px;letter-spacing:.04em;color:#796026;text-wrap:balance}
 #outingTitle{font-size:26px;margin:8px 0 13px}
 #outingTip{margin:16px 0;padding:12px 16px;background:#eff1e6;border-radius:12px;color:var(--olive);font-size:14px}
 #destination{font-weight:600;font-size:14px}
@@ -379,5 +379,15 @@ nav a[aria-current]::after{content:"";display:block;position:absolute;bottom:4px
  #valleyInfo strong{margin:0;font-size:12px}
  #guideFilters button{padding:9px 8px}
  .outBody{font-size:14px;padding:16px}
+}
+
+/* 保持移动端控件可触达，窄屏为相册标题留出换行空间。 */
+.close,.arrows button{height:40px;width:40px}
+#album,#trip,#clear,#undo{min-height:40px}
+@media(max-width:739px){
+ #album{padding-inline:9px;flex:none}
+ .arrows{gap:5px}
+ #slide{text-align:center;line-height:1.35}
+ .jump a,#activities>p a,.outRefs a{display:inline-flex;align-items:center;min-height:40px}
 }
 
